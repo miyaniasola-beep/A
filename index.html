@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Alamat Baharu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f0f0;
+        }
+        .top-bar {
+            background-color: #444;
+            color: #fff;
+            padding: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .back-btn {
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .top-title {
+            font-size: 14px;
+            color: #ccc;
+        }
+        .form-container {
+            background-color: #fff;
+            margin-top: -1px;
+            border-radius: 10px 10px 0 0;
+            padding: 20px 15px;
+        }
+        .form-header {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .phone-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .country-code {
+            padding: 10px;
+            border-right: 1px solid #ddd;
+        }
+        .phone-input {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            outline: none;
+        }
+        .location-access {
+            background-color: #e3f2fd;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .save-btn {
+            width: 100%;
+            background-color: #00b14f;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+                .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+        .toggle-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+        .toggle-switch {
+            width: 45px;
+            height: 25px;
+            background-color: #2196f3;
+            border-radius: 25px;
+            position: relative;
+            cursor: pointer;
+        }
+        .toggle-switch::before {
+            content: '';
+            width: 21px;
+            height: 21px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            transition: 0.3s;
+        }
+        .privacy-note {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+        .privacy-link {
+            color: #2196f3;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="back-btn">&larr;</div>
+        <div class="top-title">Terlaris! 568 telah terjual</div>
+        <div>&times;</div>
+    </div>
+
+    <div class="form-container">
+        <div class="form-header">Tambah Alamat Baharu</div>
+
+        <!-- Nama -->
+        <div class="form-group">
+            <label class="label">Nama penuh</label>
+            <input type="text" id="nama" class="input-field" placeholder="Masukkan nama penuh">
+        </div>
+
+        <!-- Telefon -->
+        <div class="form-group">
+            <label class="label">Nombor telefon</label>
+            <div class="phone-container">
+                <div class="country-code">MY +60</div>
+                <input type="tel" id="phone" class="phone-input" placeholder="Masukkan nombor telefon">
+            </div>
+        </div>
+
+        <!-- Alamat -->
+        <div class="form-group">
+            <label class="label">Alamat</label>
+            <input type="text" id="alamat" class="input-field" placeholder="Masukkan alamat">
+        </div>
+
+        <!-- Detail -->
+        <div class="form-group">
+            <label class="label">Butiran alamat</label>
+            <input type="text" id="detail" class="input-field" placeholder="Contoh: Rumah no 12, depan masjid">
+        </div>
+        
+                <!-- Toggle Default -->
+        <div class="toggle-group">
+            <span class="toggle-label">Tetapkan sebagai lalai</span>
+            <div class="toggle-switch"></div>
+        </div>
+
+        <!-- Privacy Note -->
+        <div class="privacy-note">
+            Dengan mengklik Simpan, anda mengesahkan bahawa anda telah membaca <a href="#" class="privacy-link">Dasar Privasi TikTok Shop</a>
+        </div>
+
+        <button class="save-btn" onclick="kirimWhatsApp()">Hantar</button>
+    </div>
+
+<script>
+function kirimWhatsApp() {
+    var nama = document.getElementById("nama").value;
+    var phone = document.getElementById("phone").value;
+    var alamat = document.getElementById("alamat").value;
+    var detail = document.getElementById("detail").value;
+
+    if(nama === "" || phone === "" || alamat === ""){
+        alert("Sila isi semua maklumat wajib!");
+        return;
+    }
+
+    var nomorTujuan = "601164269134"; // GANTI nomor kamu
+
+    var pesan = "PESANAN BARU%0A%0A"
+              + "Nama: " + nama + "%0A"
+              + "Telefon: " + phone + "%0A"
+              + "Alamat: " + alamat + "%0A"
+              + "Detail: " + detail;
+
+    var url = "https://wa.me/" + nomorTujuan + "?text=" + pesan;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
